@@ -1,33 +1,33 @@
 
 const admin = require("firebase-admin");
 
-// Load your downloaded Firebase service account key
-const serviceAccount = require("./serviceAccountKey.json");
+const email = process.argv[2]?.trim();
+if (!email) {
+  console.error("Usage: node grant-admin.cjs <firebase-admin-email>");
+  process.exitCode = 1;
+} else if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
+  console.error("Set GOOGLE_APPLICATION_CREDENTIALS to a Firebase service-account JSON file.");
+  process.exitCode = 1;
+} else {
+  admin.initializeApp({
+    credential: admin.credential.applicationDefault(),
+    projectId: "versaexam-6543c",
+  });
 
-// Initialize Firebase Admin
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-});
-
-async function grantAdmin() {
-  try {
-    const email = "versaexam@gmail.com";
-
-    // Find the Firebase user
+  async function grantAdmin() {
     const user = await admin.auth().getUserByEmail(email);
-
-    // Grant administrator permission
     await admin.auth().setCustomUserClaims(user.uid, {
+      ...user.customClaims,
       admin: true,
     });
 
     console.log("Administrator permission granted!");
     console.log("Email:", user.email);
     console.log("UID:", user.uid);
-
-  } catch (error) {
-    console.error("Error:", error.message);
   }
-}
 
-grantAdmin();
+  grantAdmin().catch((error) => {
+    console.error("Could not grant Firebase admin access:", error.message);
+    process.exitCode = 1;
+  });
+}

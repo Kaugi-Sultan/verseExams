@@ -65,6 +65,15 @@ The dashboard supports creating, editing, publishing, unpublishing, and deleting
 
 The admin dashboard's **Bookings & site tools** link opens the legacy `admin.html` dashboard at `/admin.html`; its **Editorial Desk** link returns to the CMS without another sign-in. Signing in to the editorial desk also signs into the existing Firebase project, so both dashboards share one sign-in. The Firebase account must use the configured admin email and password and have the `admin: true` custom claim. Signing out of either dashboard clears both sessions.
 
+To grant the Firebase claim, use a service-account key for project `versaexam-6543c` with Firebase Authentication Admin permissions. Keep the key outside source control. From the repository root in PowerShell, set its path and pass the same email configured as `ADMIN_EMAIL` in `blog-cms/.env`:
+
+```powershell
+$env:GOOGLE_APPLICATION_CREDENTIALS = (Resolve-Path ".\path\to\service-account.json").Path
+node .\grant-admin.cjs admin@example.com
+```
+
+Replace the example path and email with your own. If a service-account key has ever been committed or shared, revoke it and create a replacement before using this command. Sign in again after granting the claim so Firebase issues a refreshed token.
+
 The checked-in `20261107000000_add_media` migration adds the `Media` table. Apply it with `npx prisma migrate deploy` before using image uploads. Existing installations must run migrations before restarting the app; PostgreSQL stores the image bytes in the database, so include this table in backup and retention planning.
 
 ## Production deployment
