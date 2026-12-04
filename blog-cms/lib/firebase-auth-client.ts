@@ -25,12 +25,13 @@ declare global {
 }
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBz2cCCWyurx4Vl5Di1DapY76CD082G3b8",
-  authDomain: "varsa-test.firebaseapp.com",
-  projectId: "varsa-test",
-  storageBucket: "varsa-test.firebasestorage.app",
-  messagingSenderId: "1046259220582",
-  appId: "1:1046259220582:web:c74180f8c026421cda2da7",
+  apiKey: "AIzaSyBfMiYJTuVm6yzMx5MefHt0q6npRHXwEW0",
+  authDomain: "versaexam-6543c.firebaseapp.com",
+  projectId: "versaexam-6543c",
+  storageBucket: "versaexam-6543c.firebasestorage.app",
+  messagingSenderId: "992915340531",
+  appId: "1:992915340531:web:99e48a083c3921611ccb86",
+  measurementId: "G-ZN7R5P9KFK",
 };
 
 const scriptUrls = [

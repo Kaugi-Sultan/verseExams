@@ -67,6 +67,27 @@ The admin dashboard's **Bookings & site tools** link opens the legacy `admin.htm
 
 The checked-in `20261107000000_add_media` migration adds the `Media` table. Apply it with `npx prisma migrate deploy` before using image uploads. Existing installations must run migrations before restarting the app; PostgreSQL stores the image bytes in the database, so include this table in backup and retention planning.
 
+## Production deployment
+
+Deploy this as a server-rendered Next.js app; a static-only host cannot run the CMS, API routes, or admin actions. Provision a production PostgreSQL database with your hosting provider, then copy its PostgreSQL connection URI into the app's production environment as `DATABASE_URL`. Do not use the local Docker URL: `localhost` in a hosted app refers to the app container, not your development computer or database. Use the hostname and SSL options supplied by your database provider, and URL-encode special characters in the username or password.
+
+Set these variables in the hosting provider's secret/environment-variable settings, not in source control or a committed `.env` file:
+
+- `DATABASE_URL` — the production database connection URI.
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `ADMIN_SESSION_SECRET` — production admin settings. Generate a new session secret and password hash; do not reuse development values.
+
+Before deploying, make sure the configured Firebase project has email/password sign-in enabled, the admin account uses the configured email and password with the `admin: true` custom claim, and the production domain is authorized in Firebase Authentication. The Firebase client configuration is in `lib/firebase-auth-client.ts`.
+
+Run the database migration command as a deployment/release step with production `DATABASE_URL` available, then build and start the app using the host's Next.js deployment workflow:
+
+```powershell
+npm run db:deploy
+npm run build
+npm run start
+```
+
+Do not run `npm run db:migrate` or `prisma db push` against production; use the checked-in migrations via `npm run db:deploy`. Run `npm run db:seed` only if you want the starter posts in the production journal. Enable automated database backups and verify that the deployed site and `/admin/login` are reachable over HTTPS.
+
 ## Legacy site integration
 
 The main website at `index.html` is served from `/` by this app. Its blog preview requests `GET /api/public/posts` from the same origin when a visitor opens Blogs. The endpoint returns at most 50 published posts, ordered newest first, with only `title`, `slug`, `excerpt`, and `category`. It is read-only and allows unauthenticated cross-origin GET requests for the public preview; it does not return post bodies, drafts, or admin data. Preview cards link to each canonical `/blog/{slug}` article.
