@@ -626,6 +626,16 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "1046259220582",
   appId:             "1:1046259220582:web:c74180f8c026421cda2da7",
 };
+const AUTH_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBfMiYJTuVm6yzMx5MefHt0q6npRHXwEW0",
+  authDomain: "versaexam-6543c.firebaseapp.com",
+  projectId: "versaexam-6543c",
+  storageBucket: "versaexam-6543c.firebasestorage.app",
+  messagingSenderId: "992915340531",
+  appId: "1:992915340531:web:99e48a083c3921611ccb86",
+  measurementId: "G-ZN7R5P9KFK",
+};
+const AUTH_APP_NAME = 'versaexam-admin-auth';
 
 let firebaseReady = false;
 let db = null;
@@ -687,7 +697,9 @@ function toggleLoginPw(btn){
 ═══════════════════════════════════════════ */
 let auth = null;
 if(firebaseReady){
-  auth = firebase.auth();
+  const authApp = firebase.apps.find(app => app.name === AUTH_APP_NAME)
+    || firebase.initializeApp(AUTH_FIREBASE_CONFIG, AUTH_APP_NAME);
+  auth = authApp.auth();
 
   // Auto-restore session if admin was already logged in
   auth.onAuthStateChanged(async (user)=>{

@@ -5,17 +5,20 @@ type FirebaseCompatUser = {
 };
 
 type FirebaseCompatAuth = {
+  setPersistence(persistence: object): Promise<void>;
   signInWithEmailAndPassword(email: string, password: string): Promise<{ user: FirebaseCompatUser }>;
   signOut(): Promise<void>;
 };
 
 type FirebaseCompatApp = {
+  name: string;
   auth(): FirebaseCompatAuth;
 };
 
 type FirebaseCompatNamespace = {
+  auth: { Auth: { Persistence: { LOCAL: object } } };
   apps: FirebaseCompatApp[];
-  initializeApp(config: Record<string, string>): FirebaseCompatApp;
+  initializeApp(config: Record<string, string>, name?: string): FirebaseCompatApp;
 };
 
 declare global {
@@ -33,6 +36,7 @@ const firebaseConfig = {
   appId: "1:992915340531:web:99e48a083c3921611ccb86",
   measurementId: "G-ZN7R5P9KFK",
 };
+const authAppName = "versaexam-admin-auth";
 
 const scriptUrls = [
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
@@ -66,8 +70,11 @@ async function getFirebaseAuth() {
   await loadScript(scriptUrls[1]);
   const firebase = window.firebase;
   if (!firebase) throw new Error("Firebase authentication is unavailable.");
-  const app = firebase.apps[0] ?? firebase.initializeApp(firebaseConfig);
+  const app =
+    firebase.apps.find((candidate) => candidate.name === authAppName) ??
+    firebase.initializeApp(firebaseConfig, authAppName);
   authInstance = app.auth();
+  await authInstance.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
   return authInstance;
 }
 
