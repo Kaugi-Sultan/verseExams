@@ -95,6 +95,24 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://versaexam.com/#organization",
+  "name": "VersaExam",
+  "url": "https://versaexam.com/",
+  "email": "versaexam@gmail.com",
+  "telephone": "+16727631736",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "versaexam@gmail.com",
+    "telephone": "+16727631736",
+    "availableLanguage": "English"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -1113,7 +1131,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
           <div class="section-header"><div class="section-label">Reach Us</div><h2 class="section-title">We're Always Here</h2></div>
           <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
             <div class="contact-card"><div class="ci-icon" style="background:#DCFCE7"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div><div><strong>WhatsApp (Fastest)</strong><span>+1 672 763 1736</span></div></div>
-            <div class="contact-card"><div class="ci-icon" style="background:#EBF5FF"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div><div><strong>Email</strong><span>support@versaexam.com</span></div></div>
+            <div class="contact-card"><div class="ci-icon" style="background:#EBF5FF"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div><div><strong>Email</strong><a href="mailto:versaexam@gmail.com">versaexam@gmail.com</a></div></div>
             <div class="contact-card"><div class="ci-icon" style="background:#FFF7ED"><i class="fa-solid fa-clock" aria-hidden="true"></i></div><div><strong>Hours</strong><span>24/7 — Always Available</span></div></div>
             <div class="contact-card"><div class="ci-icon" style="background:#FDF4FF"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i></div><div><strong>Coverage</strong><span>50+ countries worldwide</span></div></div>
           </div>
@@ -1210,13 +1228,13 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
           <a href="#" class="social-link" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
         </div>
       </div>
-      <div class="footer-col"><h4>Pages</h4><ul><li><button onclick="showPage('home')">Home</button></li><li><button onclick="showPage('services')">Services</button></li><li><button onclick="showPage('howitworks')">How It Works</button></li><li><button onclick="showPage('whyus')">Why Choose Us</button></li><li><button onclick="showPage('blogs')">Blogs</button></li><li><button onclick="showPage('contact')">Contact</button></li></ul></div>
+      <div class="footer-col"><h4>Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><button onclick="showPage('howitworks')">How It Works</button></li><li><button onclick="showPage('whyus')">Why Choose Us</button></li><li><a href="/blog">Journal</a></li><li><a href="/contact">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Services</h4><ul><li><button onclick="showPage('services')">Online Exams</button></li><li><button onclick="showPage('services')">Online Classes</button></li><li><button onclick="showPage('services')">Assignments</button></li><li><button onclick="showPage('services');switchSvcTab('materials',document.getElementById('tab-materials'))">Study Materials</button></li><li><button onclick="showPage('contact')">Book Now</button></li></ul></div>
-      <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/16727631736" target="_blank">WhatsApp Us</a></li><li><a href="mailto:support@versaexam.com">Email Support</a></li><li><a href="#">+1 672 763 1736</a></li><li><button onclick="toggleChat()">Live Chat</button></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/16727631736" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></li><li><a href="mailto:versaexam@gmail.com">Email Support</a></li><li><a href="tel:+16727631736">+1 672 763 1736</a></li><li><button onclick="toggleChat()">Live Chat</button></li></ul><h4 style="margin-top:20px">Legal</h4><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-of-use">Terms of Use</a></li></ul></div>
     </div>
     <div class="footer-bottom">
       <p onclick="handleFooterClick()" style="cursor:default;user-select:none">© 2026 VersaExam. All rights reserved.</p>
-      <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> support@versaexam.com &nbsp;|&nbsp; <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> +1 672 763 1736</p>
+      <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:versaexam@gmail.com">versaexam@gmail.com</a> &nbsp;|&nbsp; <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> +1 672 763 1736</p>
     </div>
   </div>
 </footer>
@@ -2016,6 +2034,8 @@ function showPage(id){
   if(id==='home')setTimeout(triggerHomeCounters,400);
   if(id==='contact')setTimeout(prefillBookingForm,150); // remember returning client details
 }
+const requestedPage=new URLSearchParams(window.location.search).get('page');
+if(PAGES.includes(requestedPage))showPage(requestedPage);
 
 window.addEventListener('scroll',()=>{
   document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);

@@ -6,7 +6,10 @@ import { deletePostAction } from "@/app/actions/posts";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 
-export const metadata: Metadata = { title: "Edit a post" };
+export const metadata: Metadata = {
+  title: "Edit a post",
+  robots: { index: false, follow: false },
+};
 
 export default async function EditPostPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();

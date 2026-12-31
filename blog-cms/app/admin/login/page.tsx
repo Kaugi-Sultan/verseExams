@@ -4,7 +4,10 @@ import Link from "next/link";
 import { isAdmin } from "@/lib/auth";
 import { LoginForm } from "@/components/login-form";
 
-export const metadata: Metadata = { title: "Editorial sign in" };
+export const metadata: Metadata = {
+  title: "Editorial sign in",
+  robots: { index: false, follow: false },
+};
 
 export default async function LoginPage() {
   if (await isAdmin()) redirect("/admin");

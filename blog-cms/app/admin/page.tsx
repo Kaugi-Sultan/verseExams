@@ -5,7 +5,10 @@ import { LogoutButton } from "@/components/logout-button";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Editorial dashboard" };
+export const metadata: Metadata = {
+  title: "Editorial dashboard",
+  robots: { index: false, follow: false },
+};
 
 type SearchParams = Promise<{ notice?: string }>;
 

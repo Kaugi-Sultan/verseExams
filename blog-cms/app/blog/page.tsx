@@ -6,6 +6,7 @@ import { categorySlug, formatDate } from "@/lib/format";
 export const metadata: Metadata = {
   title: "The study journal",
   description: "Practical ways to plan your revision, learn from practice, and choose study resources.",
+  alternates: { canonical: "/blog" },
 };
 export const dynamic = "force-dynamic";
 

@@ -3,7 +3,10 @@ import Link from "next/link";
 import { PostForm } from "@/components/post-form";
 import { requireAdmin } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Write a post" };
+export const metadata: Metadata = {
+  title: "Write a post",
+  robots: { index: false, follow: false },
+};
 
 export default async function NewPostPage() {
   await requireAdmin();
