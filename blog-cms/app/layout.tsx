@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   title: { default: "VersaExam | Study Journal", template: "%s | VersaExam" },
   description: "Practical ideas for planning, practice, revision, and exam preparation.",
   robots: { index: true, follow: true },
+  icons: {
+    icon: "/versaexam.ico",
+    shortcut: "/versaexam.ico",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
