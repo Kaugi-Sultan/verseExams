@@ -1,0 +1,5 @@
+# VersaExam
+
+The canonical VersaExam website is https://www.versaexam.com/.
+
+Use the homepage as the primary source for the site's current information.
